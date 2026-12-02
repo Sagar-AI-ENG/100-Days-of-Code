@@ -1,14 +1,35 @@
-#include<stdio.h>
-int main(){
-    struct student{
-        int sapid;
-        char name[20];
-        char Branch[10];
-    };
-    struct student s1={1001,"Rohit","CSE"};
-    struct student *ptr=&s1;
-    printf("%d\n",(*ptr).sapid);
-    printf("%s\n",(*ptr).name);
-    printf("%s\n",(*ptr).Branch);
+#include <stdio.h>
+#include <string.h>
+
+struct Student
+{
+    char name[100];
+    int roll_no;
+    int marks;
+};
+
+int main()
+{
+    struct Student s1;
+
+    printf("Enter name: ");
+
+    if (fgets(s1.name, sizeof(s1.name), stdin) == NULL)
+    {
+        printf("Error reading name.\n");
+        return 1;
+    }
+
+    s1.name[strcspn(s1.name, "\n")] = '\0';
+
+    printf("Enter roll number: ");
+    scanf("%d", &s1.roll_no);
+
+    printf("Enter marks: ");
+    scanf("%d", &s1.marks);
+
+    printf("\nName: %s | Roll: %d | Marks: %d\n",
+           s1.name, s1.roll_no, s1.marks);
+
     return 0;
 }
